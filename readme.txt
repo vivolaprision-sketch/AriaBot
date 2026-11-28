@@ -1,5 +1,5 @@
 =====================================================================
-  AriaBot v8.1 — Guía de Usuario
+  AriaBot v8.2 — Guía de Usuario
   Desarrollado por SMaSeR · 2026
 =====================================================================
 
@@ -165,12 +165,12 @@ Autoturno (Ctrl+R por defecto)
   Autoturno está activo; al reactivarlo por tecla solo arma Autoturno.
   Las órdenes generadas por AriaBot no alternan las casillas. F12 detiene
   las automatizaciones. No se garantiza la recepción por el juego.
-  La detección de aturdimiento está pendiente de validación en Windows.
+
 
 
 CONFIGURACIÓN GENERAL
 ──────────────────────
-En el panel superior derecho encontrarás tres controles independientes:
+En el panel superior derecho encontrarás los siguientes controles:
 
   INTERVALO AUTOCLICK (s)
   Escribe directamente el número de segundos entre cada clic del
@@ -187,6 +187,10 @@ En el panel superior derecho encontrarás tres controles independientes:
   completo y se detendrá sola al terminar. Sin marcar, la secuencia
   se repite en bucle continuo hasta que la pares manualmente.
 
+  VELOCIDAD EXACTA USUARIO
+  Actívala antes de grabar para conservar el tiempo real entre acciones.
+  No inicia la secuencia ni cambia los tiempos ya grabados.
+
 
 CONFIGURAR TECLAS RÁPIDAS (⚙ Opciones)
 ────────────────────────────────────────
@@ -202,8 +206,9 @@ Puedes cambiar cualquier tecla rápida por la combinación que prefieras:
 Las teclas configuradas quedan guardadas en hotkeys.json y se cargan
 automáticamente cada vez que arrancas el programa.
 
-IMPORTANTE: las teclas asignadas a acciones de AriaBot quedan exentas
-de grabarse en las secuencias, así no interfieren con la automatización.
+Las teclas generadas por AriaBot no ejecutan sus propios atajos, salvo
+la parada de emergencia. Durante una grabación, los atajos propios
+no se guardan; Ctrl+R del juego se puede grabar.
 
 
 CAMBIAR IDIOMA (⚙ Opciones)
@@ -253,8 +258,7 @@ SECUENCIAS — USO AVANZADO
   ciclo activando la opción Secuencia one loop.
 · Puedes añadir pausas estáticas entre pasos desde el botón situado
   junto al botón de ejecución.
-· La importación directa de PNG desde la interfaz no está disponible
-  en esta candidata; utiliza la captura F8.
+· Para añadir una imagen, utiliza la captura F8.
 
 
 ARCHIVOS Y CARPETAS GENERADOS
@@ -269,20 +273,20 @@ Todos los archivos se crean en la misma carpeta donde está el .exe:
   changelog.txt     → se crea/actualiza al recibir una actualización
   readme.txt        → esta guía (se actualiza automáticamente)
   _update.bat       → archivo temporal durante actualizaciones (se borra solo)
-  AriaBot.new       → archivo temporal durante la descarga de una actualización
+  AriaBot_new.exe       → archivo temporal durante la descarga de una actualización
                       (se convierte en AriaBot.exe al finalizar)
+  _updates\        → copias del EXE anterior y estado de reparación
 
 
 ACTUALIZACIONES AUTOMÁTICAS
-─────────────────────────────
-AriaBot comprueba al arrancar si hay una versión nueva disponible.
-Si la hay, te preguntará si deseas actualizar. Al aceptar:
-  1. Descarga la nueva versión en segundo plano (se ve el progreso en el log).
-  2. Descarga el changelog, readme y Mapa.png actualizados.
-  3. Se cierra automáticamente.
-  4. Reemplaza el ejecutable con la nueva versión.
-  5. Abre el changelog.txt en el Bloc de notas para que veas los cambios.
-No necesitas hacer nada más. Tus secuencias y configuración se conservan.
+───────────────────────────
+AriaBot comprueba al arrancar si hay una actualización. Acepta el aviso
+para descargarla, instalarla y reiniciar el programa. Al primer inicio
+se reparan los recursos oficiales (mapa, manuales, historial, icono y OCR).
+Se conservan secuencias, plantillas, atajos, ajustes y desinstalador.
+La copia del EXE anterior queda en _updates. Si la reparación falla,
+consulta el log y vuelve a abrir AriaBot.
+
 
 CRÉDITOS
 ─────────

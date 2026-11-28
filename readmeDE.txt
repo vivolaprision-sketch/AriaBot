@@ -1,5 +1,5 @@
 =====================================================================
-  AriaBot v8.1 — Benutzerhandbuch
+  AriaBot v8.2 — Benutzerhandbuch
   Entwickelt von SMaSeR · 2026
 =====================================================================
 
@@ -166,12 +166,12 @@ Autozug (standardmäßig Ctrl+R)
   bei aktivem Autozug; erneutes Einschalten per Hotkey aktiviert nur
   Autozug. Automatisch gesendete Tasten ändern die Optionen nicht.
   F12 stoppt die Automatisierungen. Empfang im Spiel nicht garantiert.
-  Die Betäubungserkennung muss noch unter Windows geprüft werden.
+
 
 
 ALLGEMEINE EINSTELLUNGEN
 ──────────────────────
-Im oberen rechten Panel finden Sie drei unabhängige Steuerelemente:
+Im oberen rechten Panel finden Sie diese Steuerelemente:
 
   AUTOKLICK-INTERVALL (s)
   Geben Sie direkt die Anzahl der Sekunden zwischen jedem Klick 
@@ -188,6 +188,10 @@ Im oberen rechten Panel finden Sie drei unabhängige Steuerelemente:
   Zyklus aus und stoppt von selbst. Wenn deaktiviert, wird die Sequenz 
   in einer Endlosschleife wiederholt, bis Sie sie manuell stoppen.
 
+  EXAKTES NUTZERTIMING
+  Vor der Aufnahme aktivieren, um die Zeitabstände der Aktionen zu erhalten.
+  Startet keine Sequenz und ändert keine bereits aufgenommenen Zeiten.
+
 
 HOTKEYS KONFIGURIEREN (⚙ Optionen)
 ────────────────────────────────────────
@@ -203,8 +207,9 @@ Sie können jeden Hotkey durch die gewünschte Kombination ersetzen:
 Die konfigurierten Tasten werden in hotkeys.json gespeichert und bei 
 jedem Start des Programms automatisch geladen.
 
-WICHTIG: Die AriaBot-Aktionen zugewiesenen Tasten werden nicht in den 
-Sequenzen aufgezeichnet, damit sie die Automatisierung nicht stören.
+Von AriaBot erzeugte Tasten lösen keine eigenen Hotkeys aus, außer
+dem Notstopp. Eigene Hotkeys werden nicht aufgezeichnet; Ctrl+R des
+Spiels kann aufgezeichnet werden.
 
 
 SPRACHE ÄNDERN (⚙ Optionen)
@@ -256,8 +261,7 @@ SEQUENZEN — ERWEITERTE NUTZUNG
   Zyklus ausgeführt werden, indem die Option "One-Loop-Sequenz" aktiviert wird.
 · Sie können mit dem Button neben dem Ausführungs-Button statische 
   Pausen zwischen den Schritten hinzufügen.
-· Der direkte PNG-Import über die Oberfläche ist in dieser Kandidaten-
-  version nicht verfügbar; verwenden Sie die Erfassung mit F8.
+· Verwenden Sie F8, um ein Bild zu erfassen.
 
 
 GENERIERTE DATEIEN UND ORDNER
@@ -272,20 +276,20 @@ Alle Dateien werden im selben Ordner erstellt, in dem sich die .exe befindet:
   changelog.txt     → wird beim Update erstellt/aktualisiert
   readme.txt        → dieses Handbuch (wird automatisch aktualisiert)
   _update.bat       → temporäre Datei während Updates (wird automatisch gelöscht)
-  AriaBot.new       → temporäre Datei während des Downloads eines Updates
+  AriaBot_new.exe       → temporäre Datei während des Downloads eines Updates
                       (wird nach Abschluss zu AriaBot.exe)
+  _updates\        → vorherige EXE-Kopien und Reparaturstatus
 
 
 AUTOMATISCHE UPDATES
-─────────────────────────────
-AriaBot prüft beim Start, ob eine neue Version verfügbar ist.
-Wenn ja, werden Sie gefragt, ob Sie aktualisieren möchten. Nach der Bestätigung:
-  1. Wird die neue Version im Hintergrund heruntergeladen (Fortschritt im Log sichtbar).
-  2. Werden Changelog, Readme und Mapa.png aktualisiert.
-  3. Beendet sich das Programm automatisch.
-  4. Die ausführbare Datei wird durch die neue Version ersetzt.
-  5. Der changelog.txt wird im Editor geöffnet, damit Sie die Änderungen sehen.
-Sie müssen nichts weiter tun. Ihre Sequenzen und Einstellungen bleiben erhalten.
+────────────────────
+AriaBot sucht beim Start nach Updates. Bestätigen Sie die Meldung, um
+das Update zu laden, zu installieren und neu zu starten. Beim ersten Start
+werden die offiziellen Ressourcen (Karte, Handbücher, Änderungsprotokoll,
+Symbol und OCR) repariert. Sequenzen, Vorlagen, Hotkeys, Einstellungen
+und Deinstallationsprogramm bleiben erhalten. Die vorherige EXE-Kopie
+liegt in _updates. Bei einem Fehler prüfen Sie das Log und starten neu.
+
 
 CREDITS
 ─────────

@@ -1,178 +1,75 @@
 =====================================================================
   AriaBot — Historial de cambios
 =====================================================================
+
+──────────────────────────────────────────
+  Versión 8.2
+──────────────────────────────────────────
+  · Corregidos los conflictos entre las teclas generadas por AriaBot y los atajos personalizados.
+  · Mejorada la grabación de secuencias y el tratamiento de sus tiempos.
+  · Reparación automática de recursos al actualizar, con conservación de los datos personales.
+
 ──────────────────────────────────────────
   Versión 8.1
 ──────────────────────────────────────────
-  · Retiradas las funciones Anti-AFK y Guardia Anti-Nivel, incluidas sus teclas rápidas.
-  · Se conserva Tesseract OCR para futuros usos.
-  · Banderas: perfil imprimible Windows-1252, avisos de compatibilidad al copiar y selector unificado de 1.788 emoticonos. Restaurada la animación de %87.
-  · Automatizaciones independientes del juego y de la aplicación activa; Autoturno conserva la detección visual.
-  · Sustituida la imagen integrada de Autoturno por el nuevo icono de ataque.
-  · Autoturno limitado al área cliente de la ventana activa; reinicia su espera al cambiar de foco.
-  · Limpieza de código y mejoras de robustez: copias de seguridad, cancelación de capturas, grabación, cola de interfaz y mapa.
-  · Estabilidad del motor: cancelación prioritaria, coordinación de teclado y ratón, cierre de grabaciones y recuperación de estado ante errores.
-  · Aislamiento de sesiones de grabación y atajos; descarte de resultados de prioridad cancelados.
-  · Cierre controlado de hilos: no se solapan ejecuciones de un mismo modo durante su limpieza; F12 cancela sin esperar.
-  · Carga diferida de Banderas, Mapa y Guía; OCR reservado para futuros usos sin importación al arrancar.
-  · Reconocimiento visual: captura localizada de Autoturno y caché acotada de escalas/metadatos de secuencias.
-  · Interfaz: registro agrupado, cachés gráficas acotadas y liberación de recursos al cerrar herramientas.
-  · Menos memoria temporal durante las capturas y el reconocimiento; red y notificaciones auxiliares bajo demanda.
-  · R094: Traición usa OFF → Ctrl+T, ON → Ctrl+R, ATAQUE → Ctrl+R; recursos PNG internos y captura fresca del cliente Legacy.
-  · R094: Multiventana rota tras 2 s de un envío confirmado; Traición monoventana conserva espera de 0,30 s y periodo de 6 s, sin cambiar foco. Ctrl+R físico desactiva las tres casillas y rearma solo Autoturno.
-  · R094: 280/280 pruebas offline en copia de trabajo; smoke Windows, compilación y publicación pendientes.
-  · R095: corregido rechazo inicial de una coincidencia válida por overlay con estilos 0x002800A8 en Multiventana; foco y captura fresca obligatorios. Validación Windows pendiente.
-  · R096: OFF exige ATAQUE en la misma captura antes de Ctrl+T; ON conserva Ctrl+R sin ATAQUE; OFF aislado no envía ni rota. Prioridad OFF conservada.
-  · R095: primer turno sin minimizar/restaurar confirmado por el operador; R096: 284/284 pruebas offline, prueba real pendiente.
-  · R097: máscaras de salida de combate integradas; Multiventana suspende la rotación al detectarlas, mantiene casillas y espera un nuevo ATAQUE. También comprueba el estado antes de cambiar de foco.
-  · R097: OFF y ON requieren ATAQUE en la misma captura; Ctrl+T solo con OFF, Ctrl+R en el resto de turnos válidos. 291/291 pruebas offline; validación Windows pendiente.
-  · R098: Multiventana permanece en el cliente sin ATAQUE o si falla el envío; los 6 s son solo diagnóstico. Cambio únicamente tras emitir Ctrl+R/Ctrl+T y esperar 2 s. 293/293 pruebas offline; Windows pendiente.
-  · R099: detector de aturdimiento en Multiventana, prioridad Ctrl+T sin ATAQUE solo como primera accion de la visita; mascaras conservan prioridad de parada. 298/298 pruebas offline; Windows pendiente.
-  · R100-DOC: seis manuales actualizados con Autoturno, Traición, Multiventana, aturdimiento, limitaciones y parada; sin cambios de código.
-  · R101: incorporación experimental de cartografía comunitaria con 144 nodos, búsqueda por sala/enemigo/NPC/objeto, niveles y rutas.
-  · R102: F11 abre Mapa principal, con búsqueda en directo, panel de resultados y fichas, zoom/ajuste, rutas y filtros. Mapa antiguo queda en segunda pestaña; interfaz en seis idiomas. Datos y créditos accesibles; revisión de derechos y prueba Windows pendientes.
-  · R103: Autoturno normal analiza la captura completa fresca, renueva MSS al cambiar foco/geometría y usa PIL si falla MSS. Admite overlays pasivos de Legacy con guardas; diagnóstico de espera y envío. 0,30 s / 6 s y umbral 0,97 intactos. Validación Windows pendiente.
-  · Publicación y compilación Windows pendientes.
+  · Nuevo mapa interactivo con búsqueda de salas, enemigos, NPC y objetos, filtros de nivel y rutas. Mapa antiguo disponible en su propia pestaña.
+  · Autoturno mejorado con Traición, Multiventana y detección de aturdimiento.
+  · Generador de Banderas con 1.788 emoticonos, nuevos efectos y mejoras de compatibilidad.
+  · Mejoras de rendimiento, estabilidad, gestión de secuencias y recursos.
+  · Retiradas las funciones Anti-AFK y Guardia Anti-Nivel.
 
 ──────────────────────────────────────────
   Versión 1.7.2
 ──────────────────────────────────────────
-  · Corrección del relanzamiento tras actualización automática en EXE PyInstaller onefile.
-  · El nuevo proceso inicia con un entorno PyInstaller independiente, sin reutilizar _MEI anterior.
-  · La sincronización de documentación no retrocede una candidata a la versión pública anterior.
-  · Sin cambios en las funciones de automatización, secuencias ni configuraciones.
+  · Mejoras en la actualización automática y el reinicio del programa.
 
 ──────────────────────────────────────────
   Versión 1.7.1
 ──────────────────────────────────────────
-  · Publicación final de la revisión 1.7, con Autoturno y optimizaciones de reconocimiento visual.
-  · Identificación de versión, manifiesto y compilación alineados en 1.7.1.
+  · Mejoras del Autoturno y del reconocimiento de imágenes.
 
 ──────────────────────────────────────────
   Versión 1.7
 ──────────────────────────────────────────
-  · Autoturno por imagen ATAQUES integrada: espera inicial de 0,30 s y repeticiones cada 6 s, solo si la imagen permanece visible.
-  · Biblioteca de secuencias, imágenes y mini secuencias organizada con carpetas arrastrables.
-  · Secuenciador, grabación de mini secuencias, diagnóstico y mejoras de fiabilidad e interfaz.
-  · Motor OCR, perfiles, HUD y herramientas experimentales documentados según sus respectivos niveles de validación.
-  · Compatibilidad con datos personales y secuencias guardadas de versiones anteriores.
+  · Autoturno mediante reconocimiento de imagen.
+  · Biblioteca organizada de secuencias, imágenes y mini secuencias.
 
 ──────────────────────────────────────────
   Versión 1.6
 ──────────────────────────────────────────
-  · Mejorado el Generador de Banderas.
-  · Añadidos los iconos y emoticonos originales del juego.
-  · Añadidos nuevos colores, gradientes y efectos para las banderas.
-  · Mejorada la edición de banderas.
-  · Añadida una tecla rápida configurable para ejecutar o detener secuencias.
-  · Mejorado el funcionamiento de secuencias, grabaciones y ventanas.
-  · Mejorada la estabilidad general y corregidos varios errores.
+  · Mejoras de Banderas: iconos originales, colores, gradientes y efectos.
+  · Atajo configurable para ejecutar secuencias y mejoras de grabación.
 
 ──────────────────────────────────────────
   Versión 1.5
 ──────────────────────────────────────────
-  · Añadido idioma Alemán
-  · Añadido idioma Ruso
-  · Implementada restricción de instancia única para el ejecutable principal
-  · Restricción de instancia única para ventanas de "Opciones" y "Contacto"
-  · Ventanas activadas por Hotkeys (incluyendo Banderas) forzadas a primer plano (Always on Top)
-  · Lógica de actualización mejorada: omite descarga si la versión del servidor es anterior a la instalada
-  · Corregido bug crítico de bloqueo (hang) en el Generador de Banderas al usar "Colorear" con tres variantes
-  · Añadido ReadmeDE.txt y documentación actualizada
-  · Añadido ReadmeRU.txt y documentación actualizada
-  · Modificado el sistema de banderas para que se muestren mas rápido y limpias además de corrección de bugs
-  · Ahora deberían aparecer los readme en distintos idiomas correctamente en la carpeta.
+  · Idiomas alemán y ruso.
+  · Control de instancia única y mejoras de ventanas y actualizaciones.
 
 ──────────────────────────────────────────
   Versión 1.4
 ──────────────────────────────────────────
-  · Añadido idioma Francés
-  · Añadido idioma Italiano
-  · Añadido botón Instrucciones en el panel lateral: abre la guía
-    de usuario en el idioma activo del programa
-  · Eliminado el botón Detener Operaciones del panel lateral
-  · Corrección de bugs
-  · El sistema de actualización descarga ahora todos los archivos
-    de guía de usuario (readme en los 4 idiomas)
-  · Generador de Banderas: ampliados los modos estéticos de 11 a 20,
-    añadidos Kawaii, Yakuza, Vaporwave, Dark Academia, Cottagecore,
-    Y2K, Grunge, Dreamcore y Pirata
-  · Generador de Banderas: el filtro de tipo ocupa ahora dos filas
-    para acomodar los nuevos modos
-  · Generador de Banderas: botón único de generar sustituido por
-    tres botones de cantidad (▶100, ▶200, ▶500, ▶1000)
-  · Generador de Banderas: eliminado el preview en vivo (barra
-    superior); el canvas de previsualización se mantiene interno
-  · Generador de Banderas: botón "Editar" del ensamblador renombrado
-    a "Colorear"
-  · Generador de Banderas: el generador evita ahora variantes
-    visualmente duplicadas mediante control de unicidad por tipo
-  · Generador de Banderas: aumentado el pool de variantes de nick
-    para mejorar la diversidad de resultados
-  · Configuración General rediseñada: el slider genérico de intervalo
-    se sustituye por controles independientes y más precisos
-  · Nuevo campo Intervalo Autoclick (s): casilla de texto donde se
-    escribe directamente el intervalo en segundos para el autoclick
-  · Nueva barra Velocidad de desplazamiento del mouse en secuencias:
-    controla la velocidad de movimiento del ratón durante la ejecución
-    de secuencias; centrada por defecto (velocidad estándar), izquierda
-    más lento, derecha más rápido
-  · Nuevo checkbox Secuencia one loop: si está marcado, la secuencia
-    activa ejecuta un único ciclo completo y se detiene sola; sin marcar
-    funciona en bucle continuo como siempre
-  · Botón Añadir Pausa Estática movido al pie de la card de secuencias,
-    junto al botón Ejecutar Secuencia Activa
-  · Las notificaciones flotantes ya no muestran la tecla rápida entre
-    paréntesis; muestran únicamente el nombre de la acción
+  · Idiomas francés e italiano y acceso a instrucciones.
+  · Generador de Banderas ampliado a 20 estilos.
+  · Ajustes independientes de autoclick, velocidad del ratón y ciclo único.
 
 ──────────────────────────────────────────
   Versión 1.3
 ──────────────────────────────────────────
-  · Añadido idioma Inglés
-  · Selector de idioma en la ventana de Opciones (⚙)
-  · Corregidos los iconos en ventanas de Opciones y Plataforma Cloud
+  · Idioma inglés y selector de idioma.
 
 ──────────────────────────────────────────
   Versión 1.2
 ──────────────────────────────────────────
-  · Añadido el mapa clásico
-  · Buscador de salas en el Mapa: escribe cualquier nombre
-    y el mapa hace zoom y centra en esa sala automáticamente
-  · Barra de búsqueda integrada en la cabecera del mapa
-  · Navegación entre resultados múltiples con botones ‹ ›
-  · Búsqueda sin tildes (sotano = sótano)
-  · Zoom inicial del mapa al 120% centrado en la ventana
-  · Reducido el lag al navegar por el mapa
-  · Generador de Banderas: eliminado panel lateral redundante,
-    los 500 resultados ahora ocupan toda la ventana y se centran
-  · Generador de Banderas: corregido el scroll con la rueda del ratón
-    sobre los resultados
-  · Generador de Banderas: las zonas IZQ, NICK y DCHO del ensamblador
-    son ahora editables directamente con el teclado
-  · Generador de Banderas: añadido campo EDITAR bajo el preview para
-    modificar el código completo de la bandera en tiempo real
-  · Generador de Banderas: eliminados los selectores COLOR 1/2/3
-    (redundantes con el filtrado por tipo)
+  · Mapa clásico con buscador de salas y navegación mejorada.
+  · Editor de Banderas mejorado.
 
 ──────────────────────────────────────────
   Versión 1.1
 ──────────────────────────────────────────
-  · Corregidos los iconos en ventanas de Guía, Mapa y Banderas
-  · Corregido el color de barra de título en ventana de Banderas
-  · Corregido el Escape al cancelar la captura de región
-  · Corregido el acceso a Tesseract embebido
+  · Mejoras de interfaz y captura de imágenes.
 
 ──────────────────────────────────────────
   Versión 1.0
 ──────────────────────────────────────────
-  · Primera versión pública
-  · Autoclick continuo
-  · Grabación y reproducción de secuencias
-  · Guardia automática con detección de nivel
-  · Loop de evasión AFK
-  · Captura de imágenes para verificación
-  · Generador de Banderas integrado
-  · Guía de La Prisión integrada
-  · Mapa de La Prisión integrado
-  · Teclas rápidas configurables (F4–F12 por defecto)
-  · Sistema de actualizaciones automáticas
+  · Primera versión pública: autoclick, secuencias, reconocimiento de imágenes, Banderas, Guía, Mapa, atajos y actualización automática.

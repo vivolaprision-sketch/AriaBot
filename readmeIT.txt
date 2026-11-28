@@ -1,5 +1,5 @@
 =====================================================================
-  AriaBot v8.1 — Guida per l'utente
+  AriaBot v8.2 — Guida per l'utente
   Sviluppato da SMaSeR · 2026
 =====================================================================
 
@@ -163,12 +163,13 @@ Turno auto (Ctrl+R per impostazione predefinita)
   opzioni se Turno auto è attivo; riattivandolo tramite tasto rapido si
   arma solo Turno auto. I comandi generati da AriaBot non cambiano le
   caselle. F12 ferma le automazioni. La ricezione nel gioco non è
-  garantita. Il rilevamento dello stordimento va validato su Windows.
+  garantita.
+
 
 
 CONFIGURAZIONE GENERALE
 ────────────────────────
-Nel pannello superiore destro troverai tre controlli indipendenti:
+Nel pannello superiore destro troverai questi controlli:
 
   INTERVALLO AUTOCLICK (s)
   Digita direttamente il numero di secondi tra ogni clic dell'autoclick.
@@ -185,6 +186,10 @@ Nel pannello superiore destro troverai tre controlli indipendenti:
   si fermerà automaticamente al termine. Se deselezionato, la sequenza
   si ripete in loop continuo fino a quando non la fermi manualmente.
 
+  TEMPI ESATTI DELL’UTENTE
+  Attiva prima di registrare per conservare gli intervalli reali.
+  Non avvia sequenze e non modifica i tempi già registrati.
+
 
 CONFIGURARE I TASTI RAPIDI (⚙ Opzioni)
 ────────────────────────────────────────
@@ -200,9 +205,9 @@ Puoi cambiare qualsiasi tasto rapido con la combinazione che preferisci:
 I tasti configurati vengono salvati in hotkeys.json e caricati
 automaticamente ad ogni avvio del programma.
 
-IMPORTANTE: i tasti assegnati alle azioni di AriaBot sono esclusi
-dalla registrazione nelle sequenze, in modo da non interferire con
-l'automazione.
+I tasti generati da AriaBot non attivano le sue scorciatoie, salvo
+l’arresto di emergenza. I tasti rapidi propri non vengono registrati;
+Ctrl+R del gioco può essere registrato.
 
 
 CAMBIARE LINGUA (⚙ Opzioni)
@@ -252,8 +257,7 @@ SEQUENZE — USO AVANZATO
   ciclo attivando l'opzione Sequenza one loop.
 · Puoi aggiungere pause statiche tra i passi dal pulsante situato
   accanto al pulsante di esecuzione.
-· L'importazione diretta di PNG dall'interfaccia non è disponibile
-  in questa versione candidata; usa la cattura F8.
+· Per aggiungere un’immagine, usa la cattura F8.
 
 
 FILE E CARTELLE CREATI
@@ -270,22 +274,19 @@ Tutti i file vengono creati nella stessa cartella del .exe:
   readmeIT.txt      → questa guida (aggiornata automaticamente)
   _update.bat       → file temporaneo durante gli aggiornamenti
                       (si elimina da solo)
-  AriaBot.new       → file temporaneo durante il download di un aggiornamento
+  AriaBot_new.exe       → file temporaneo durante il download di un aggiornamento
                       (diventa AriaBot.exe al termine)
+  _updates\        → copie dell’EXE precedente e stato di riparazione
 
 
 AGGIORNAMENTI AUTOMATICI
-──────────────────────────
-AriaBot verifica all'avvio se è disponibile una nuova versione.
-Se lo è, ti chiederà se vuoi aggiornare. Accettando:
-  1. Scarica la nuova versione in background (il progresso è visibile
-     nel registro).
-  2. Scarica il changelog, il readme e Mapa.png aggiornati.
-  3. Si chiude automaticamente.
-  4. Sostituisce l'eseguibile con la nuova versione.
-  5. Apre changelog.txt nel Blocco note per mostrarti le modifiche.
-Non devi fare altro. Le tue sequenze e la tua configurazione vengono
-conservate.
+────────────────────────
+AriaBot cerca aggiornamenti all’avvio. Accetta l’avviso per scaricare,
+installare e riavviare. Al primo avvio vengono ripristinate le risorse
+ufficiali (mappa, guide, cronologia, icona e OCR). Sequenze, modelli,
+tasti rapidi, impostazioni e programma di disinstallazione restano intatti.
+La copia dell’EXE precedente si trova in _updates. In caso di errore,
+consulta il registro e riapri AriaBot.
 
 
 CREDITI
