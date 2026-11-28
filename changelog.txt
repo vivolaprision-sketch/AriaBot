@@ -2,6 +2,39 @@
   AriaBot — Historial de cambios
 =====================================================================
 ──────────────────────────────────────────
+  Versión 8.1
+──────────────────────────────────────────
+  · Retiradas las funciones Anti-AFK y Guardia Anti-Nivel, incluidas sus teclas rápidas.
+  · Se conserva Tesseract OCR para futuros usos.
+  · Banderas: perfil imprimible Windows-1252, avisos de compatibilidad al copiar y selector unificado de 1.788 emoticonos. Restaurada la animación de %87.
+  · Automatizaciones independientes del juego y de la aplicación activa; Autoturno conserva la detección visual.
+  · Sustituida la imagen integrada de Autoturno por el nuevo icono de ataque.
+  · Autoturno limitado al área cliente de la ventana activa; reinicia su espera al cambiar de foco.
+  · Limpieza de código y mejoras de robustez: copias de seguridad, cancelación de capturas, grabación, cola de interfaz y mapa.
+  · Estabilidad del motor: cancelación prioritaria, coordinación de teclado y ratón, cierre de grabaciones y recuperación de estado ante errores.
+  · Aislamiento de sesiones de grabación y atajos; descarte de resultados de prioridad cancelados.
+  · Cierre controlado de hilos: no se solapan ejecuciones de un mismo modo durante su limpieza; F12 cancela sin esperar.
+  · Carga diferida de Banderas, Mapa y Guía; OCR reservado para futuros usos sin importación al arrancar.
+  · Reconocimiento visual: captura localizada de Autoturno y caché acotada de escalas/metadatos de secuencias.
+  · Interfaz: registro agrupado, cachés gráficas acotadas y liberación de recursos al cerrar herramientas.
+  · Menos memoria temporal durante las capturas y el reconocimiento; red y notificaciones auxiliares bajo demanda.
+  · R094: Traición usa OFF → Ctrl+T, ON → Ctrl+R, ATAQUE → Ctrl+R; recursos PNG internos y captura fresca del cliente Legacy.
+  · R094: Multiventana rota tras 2 s de un envío confirmado; Traición monoventana conserva espera de 0,30 s y periodo de 6 s, sin cambiar foco. Ctrl+R físico desactiva las tres casillas y rearma solo Autoturno.
+  · R094: 280/280 pruebas offline en copia de trabajo; smoke Windows, compilación y publicación pendientes.
+  · R095: corregido rechazo inicial de una coincidencia válida por overlay con estilos 0x002800A8 en Multiventana; foco y captura fresca obligatorios. Validación Windows pendiente.
+  · R096: OFF exige ATAQUE en la misma captura antes de Ctrl+T; ON conserva Ctrl+R sin ATAQUE; OFF aislado no envía ni rota. Prioridad OFF conservada.
+  · R095: primer turno sin minimizar/restaurar confirmado por el operador; R096: 284/284 pruebas offline, prueba real pendiente.
+  · R097: máscaras de salida de combate integradas; Multiventana suspende la rotación al detectarlas, mantiene casillas y espera un nuevo ATAQUE. También comprueba el estado antes de cambiar de foco.
+  · R097: OFF y ON requieren ATAQUE en la misma captura; Ctrl+T solo con OFF, Ctrl+R en el resto de turnos válidos. 291/291 pruebas offline; validación Windows pendiente.
+  · R098: Multiventana permanece en el cliente sin ATAQUE o si falla el envío; los 6 s son solo diagnóstico. Cambio únicamente tras emitir Ctrl+R/Ctrl+T y esperar 2 s. 293/293 pruebas offline; Windows pendiente.
+  · R099: detector de aturdimiento en Multiventana, prioridad Ctrl+T sin ATAQUE solo como primera accion de la visita; mascaras conservan prioridad de parada. 298/298 pruebas offline; Windows pendiente.
+  · R100-DOC: seis manuales actualizados con Autoturno, Traición, Multiventana, aturdimiento, limitaciones y parada; sin cambios de código.
+  · R101: incorporación experimental de cartografía comunitaria con 144 nodos, búsqueda por sala/enemigo/NPC/objeto, niveles y rutas.
+  · R102: F11 abre Mapa principal, con búsqueda en directo, panel de resultados y fichas, zoom/ajuste, rutas y filtros. Mapa antiguo queda en segunda pestaña; interfaz en seis idiomas. Datos y créditos accesibles; revisión de derechos y prueba Windows pendientes.
+  · R103: Autoturno normal analiza la captura completa fresca, renueva MSS al cambiar foco/geometría y usa PIL si falla MSS. Admite overlays pasivos de Legacy con guardas; diagnóstico de espera y envío. 0,30 s / 6 s y umbral 0,97 intactos. Validación Windows pendiente.
+  · Publicación y compilación Windows pendientes.
+
+──────────────────────────────────────────
   Versión 1.7.2
 ──────────────────────────────────────────
   · Corrección del relanzamiento tras actualización automática en EXE PyInstaller onefile.

@@ -1,5 +1,5 @@
 =====================================================================
-  AriaBot v1.7.2 — Guida per l'utente
+  AriaBot v8.1 — Guida per l'utente
   Sviluppato da SMaSeR · 2026
 =====================================================================
 
@@ -8,16 +8,17 @@ COS'È ARIABOT?
 ───────────────
 AriaBot è un assistente di automazione progettato specificamente per
 La Prisión. Permette di registrare e riprodurre sequenze di azioni,
-eseguire autoclick, evitare la disconnessione per inattività (AFK),
-monitorare i passaggi di livello e accedere alle guide e alle mappe
-del gioco senza lasciare la schermata.
+eseguire autoclick e accedere alle guide e alle mappe del gioco
+senza lasciare la schermata.
+
+Gli strumenti generali di AriaBot non richiedono che La Prisión sia installato o avviato. Turno auto analizza l'area client visibile della finestra attiva; Tradimento e Multifinestra sono destinati a Prison Legacy. Premi F12 prima di cambiare attività per interrompere le automazioni.
 
 
 RACCOMANDAZIONI PRIMA DI INIZIARE
 ───────────────────────────────────
-► Avvia il gioco a SCHERMO INTERO per prestazioni ottimali.
-  AriaBot ha bisogno di vedere lo schermo correttamente per rilevare
-  le immagini ed eseguire le azioni nella posizione corretta.
+► Per Multifinestra usa il gioco in modalità finestra e mantieni
+  visibile il client attivo. Evita che altre applicazioni coprano le
+  icone. Le sequenze a coordinate richiedono una geometria costante.
 
 ► Se lasci il bot funzionare senza sorveglianza, IGNORA la chat di
   gioco. I messaggi di altri giocatori possono spostare il mouse o
@@ -71,15 +72,7 @@ FUNZIONALITÀ
    di nuovo. Il tasto può essere cambiato in Opzioni e il pulsante
    principale mostra sempre il tasto assegnato.
 
-2. GUARDIA ANTI-LIVELLO (F4 per impostazione predefinita)
-   Monitora la chat di gioco tramite OCR. Quando rileva il messaggio
-   "HAS SUBIDO DE NIVEL" (salita di livello) in giallo, ferma tutte
-   le funzioni attive e chiude il gioco automaticamente con Alt+F4.
-   Questo impedisce al personaggio di salire di livello senza applicare
-   i punti costituzione, il che ridurrebbe i punti vita massimi.
-   Ideale per il farming senza sorveglianza.
-
-3. AUTOCLICK CONTINUO (F5 per impostazione predefinita)
+2. AUTOCLICK CONTINUO (F5 per impostazione predefinita)
    Esegue clic in modo continuo mentre è attivo. Configura l'intervallo
    nel campo "Intervallo Autoclick (s)" nel pannello superiore.
    Premi di nuovo il tasto per fermarlo.
@@ -90,11 +83,7 @@ FUNZIONALITÀ
    l'autoclick è in esecuzione. Utile quando altre azioni di sistema
    potrebbero spostare il puntatore.
 
-4. LOOP EVASIONE AFK (F6 per impostazione predefinita)
-   Muove il personaggio in modo casuale e periodico per evitare che
-   il gioco ti disconnetta per inattività. Attiva e dimentica.
-
-5. REGISTRAZIONE SEQUENZE (F7 per impostazione predefinita)
+3. REGISTRAZIONE SEQUENZE (F7 per impostazione predefinita)
    · Premi F7 per avviare la registrazione.
    · Esegui le azioni che vuoi automatizzare (clic, tasti,
      attese, movimenti del mouse).
@@ -107,51 +96,74 @@ FUNZIONALITÀ
    · Puoi aggiungere pause statiche tra i passi con il pulsante
      "Aggiungi Pausa Statica" situato accanto al pulsante di esecuzione.
 
-6. CATTURA IMMAGINE (F8 per impostazione predefinita)
+4. CATTURA IMMAGINE (F8 per impostazione predefinita)
    Seleziona una regione dello schermo per salvarla come modello.
    Queste immagini vengono usate come condizioni di verifica nei passi
    delle sequenze: il bot verifica che l'immagine sia sullo schermo
    prima di eseguire quel passo. Se non la rileva, può riprovare o
    saltare il passo in base alla configurazione.
    · Premi Escape per annullare la cattura senza selezionare nulla.
-   · Puoi anche importare immagini PNG esterne direttamente dal pannello
-     delle immagini salvate, senza catturare lo schermo.
+   · Usa F8 per creare modelli catturandoli dallo schermo.
 
-7. BANDIERE (F9 per impostazione predefinita)
+5. BANDIERE (F9 per impostazione predefinita)
    Apre il Generatore di Bandiere integrato. Ora include le icone e
    le emoticon originali del gioco, colori RGB, gradienti ed effetti,
    modifica visuale e caricamento rapido con doppio clic.
 
-8. GUIDA DELLA PRIGIONE (F10 per impostazione predefinita)
+6. GUIDA DELLA PRIGIONE (F10 per impostazione predefinita)
    Apre la guida completa del gioco direttamente all'interno di AriaBot,
    senza dover cambiare finestra. Include le categorie Munizioni, Cucina,
    Chimica, Gioielleria, Abilità, Abbigliamento, Meccanica, Cucito,
    Carlito-Corazza e Salita di Livello.
    Crediti: www.gentelaprision.es
 
-9. MAPPA DELLA PRIGIONE (F11 per impostazione predefinita)
-   Apre la mappa interattiva del gioco all'interno di AriaBot con:
-   · Zoom con la rotella del mouse o i pulsanti +/−
-   · Trascinamento per navigare nella mappa
-   · Legenda con toggle per mostrare/nascondere i livelli di icone
-   · Pulsante CENTRA per tornare alla vista iniziale (120% centrato)
-   · Clic destro sulla mappa → mostra le coordinate del punto
-     (utile per la calibrazione)
+7. MAPPA DELLA PRIGIONE (F11 per impostazione predefinita)
+   F11 apre direttamente la Mappa principale. La Mappa vecchia mantiene
+   la vista classica con legenda, ricerca stanze e coordinate.
+   · Ricerca in tempo reale di stanze, nemici, PNG e oggetti, senza accenti,
+     con filtro facoltativo del livello dei nemici.
+   · Seleziona un risultato o una stanza per consultarne i dettagli.
+   · Rotella o +/−: zoom; trascina: sposta; Adatta: mappa intera.
+   · Imposta partenza, scegli un’altra stanza e Traccia percorso. I
+     collegamenti non confermati sono esclusi di default. Cancella percorso azzera.
+   · Dati comunitari: accesso e bottino non garantiti. Vedi Dati e crediti.
+   Crediti della mappa vecchia: www.gentelaprision.es
 
-   RICERCA STANZA:
-   · Digita il nome di qualsiasi stanza nella barra di ricerca
-   · La ricerca è in tempo reale e insensibile agli accenti
-     (sotano = sótano)
-   · La mappa fa zoom automatico e si centra sulla stanza trovata
-   · Se ci sono più risultati, naviga con i pulsanti ‹ ›
-   · Il contatore mostra quanti risultati ci sono (es: 1 / 3)
-   · Cancella il testo per tornare alla vista normale
+8. FERMA TUTTO (F12 per impostazione predefinita)
+   Ferma immediatamente tutte le automazioni attive, incluso il turno auto. Pulsante di emergenza.
 
-   Crediti: www.gentelaprision.es
 
-10. FERMA TUTTO (F12 per impostazione predefinita)
-   Ferma immediatamente tutte le funzioni attive: autoclick, AFK,
-   guardia, sequenze in esecuzione. Pulsante di emergenza.
+TURNO AUTO, TRADIMENTO E MULTIFINESTRA
+──────────────────────────────────────
+Turno auto (Ctrl+R per impostazione predefinita)
+· Seleziona Turno auto o usa il tasto rapido per iniziare il controllo.
+  Senza Tradimento e Multifinestra rileva ATTACCO nella finestra attiva,
+  attende 0,30 s e invia Ctrl+R; ripete ogni 6 s se l'icona resta visibile.
+  Il cambio di focus riavvia l'attesa. Non servono PNG esterni.
+· Tradimento: selezionalo con Turno auto in Prison Legacy. ATTACCO + OFF
+  nella stessa cattura invia Ctrl+T (passa il turno). ATTACCO + ON oppure
+  ATTACCO senza OFF invia Ctrl+R. OFF o ON da soli non inviano comandi.
+  Senza Multifinestra mantiene i tempi normali.
+· Multifinestra: selezionalo con Turno auto; Tradimento è facoltativo.
+  Porta manualmente in primo piano il client che ha il turno.
+  Un rilevamento valido invia il comando senza l'attesa iniziale di
+  0,30 s. Dopo un invio riuscito attende 2 s e passa al client successivo.
+  Non cambia finestra dopo 6 s di attesa o in caso di invio fallito.
+· Stordimento: solo con Multifinestra, come prima azione di ogni visita
+  a un client. L'icona ha priorità su ATTACCO e Tradimento e invia Ctrl+T
+  anche senza ATTACCO. Non si ripete come seconda azione della stessa
+  visita; un invio rifiutato non consuma la prima azione.
+· Le maschere fuori combattimento hanno priorità e sospendono la
+  rotazione. Le caselle restano selezionate; un nuovo rilevamento valido
+  consente di riprendere dopo la scomparsa delle maschere.
+· Limite attuale: i client coperti o in secondo piano non sono analizzati.
+  Se il turno spetta a un altro personaggio, selezionalo manualmente.
+  Non esiste un cambio automatico per scadenza del tempo.
+· Il Ctrl+R fisico (tasto rapido predefinito) disattiva tutte e tre le
+  opzioni se Turno auto è attivo; riattivandolo tramite tasto rapido si
+  arma solo Turno auto. I comandi generati da AriaBot non cambiano le
+  caselle. F12 ferma le automazioni. La ricezione nel gioco non è
+  garantita. Il rilevamento dello stordimento va validato su Windows.
 
 
 CONFIGURAZIONE GENERALE
@@ -183,7 +195,7 @@ Puoi cambiare qualsiasi tasto rapido con la combinazione che preferisci:
 3. Premi il tasto o la combinazione desiderata (Ctrl+J, Alt+F, F2…).
 4. Se c'è un conflitto con un'altra azione, il programma ti avviserà.
 5. Clicca "Salva e Applica" — le modifiche sono immediate.
-6. "Ripristina predefiniti" riporta tutto a F3–F12.
+6. "Ripristina predefiniti" riporta tutto a F3, F5, F7–F12, Ctrl+R.
 
 I tasti configurati vengono salvati in hotkeys.json e caricati
 automaticamente ad ogni avvio del programma.
@@ -240,8 +252,8 @@ SEQUENZE — USO AVANZATO
   ciclo attivando l'opzione Sequenza one loop.
 · Puoi aggiungere pause statiche tra i passi dal pulsante situato
   accanto al pulsante di esecuzione.
-· Puoi importare immagini PNG esterne nel pannello dei modelli senza
-  doverle catturare dallo schermo.
+· L'importazione diretta di PNG dall'interfaccia non è disponibile
+  in questa versione candidata; usa la cattura F8.
 
 
 FILE E CARTELLE CREATI

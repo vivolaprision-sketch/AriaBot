@@ -1,5 +1,5 @@
 =====================================================================
-  AriaBot v1.7.2 — Benutzerhandbuch
+  AriaBot v8.1 — Benutzerhandbuch
   Entwickelt von SMaSeR · 2026
 =====================================================================
 
@@ -8,17 +8,17 @@ WAS IST ARIABOT?
 ─────────────────
 AriaBot ist ein Automatisierungs-Assistent, der speziell für 
 La Prisión entwickelt wurde. Er ermöglicht das Aufzeichnen und 
-Wiedergeben von Aktionssequenzen, Autoklick, AFK-Schutz (verhindert 
-Inaktivität), Level-Überwachung sowie den Zugriff auf Guides und 
-Karten des Spiels, ohne das Spiel verlassen zu müssen.
+Wiedergeben von Aktionssequenzen, Autoklick sowie den Zugriff auf
+Guides und Karten des Spiels, ohne das Spiel verlassen zu müssen.
+
+Die allgemeinen Werkzeuge von AriaBot benötigen keine Installation oder laufende Instanz von La Prisión. Autozug prüft den sichtbaren Clientbereich des aktiven Fensters; Verrat und Mehrfenster sind für Prison Legacy vorgesehen. Drücken Sie F12 vor einem Aufgabenwechsel, um Automatisierungen zu stoppen.
 
 
 EMPFOHLENE VORAUSSETZUNGEN
 ─────────────────────────────────
-► Führen Sie das Spiel im VOLLBILDMODUS aus, um eine optimale Funktion 
-  zu gewährleisten. AriaBot muss den Bildschirm korrekt erfassen 
-  können, um Bilder zu erkennen und Aktionen an der richtigen Position 
-  auszuführen.
+► Nutzen Sie für Mehrfenster den Fenstermodus und halten Sie den
+  aktiven Client sichtbar. Andere Anwendungen dürfen die Symbole nicht
+  verdecken. Koordinatensequenzen benötigen gleichbleibende Geometrie.
 
 ► Wenn der Bot autonom läuft, IGNORIEREN Sie den Spiel-Chat. 
   Nachrichten anderer Spieler können dazu führen, dass Maus oder 
@@ -73,15 +73,7 @@ FUNKTIONALITÄTEN
    Drücken. Die Taste kann unter Optionen geändert werden; der Hauptbutton
    zeigt immer den aktuell zugewiesenen Hotkey.
 
-2. LEVEL-ÜBERWACHUNG (standardmäßig F4)
-   Überwacht den Spiel-Chat mittels OCR. Wenn die Meldung 
-   "HAS SUBIDO DE NIVEL" (Du bist ein Level aufgestiegen) in Gelb 
-   erkannt wird, stoppt es alle aktiven Funktionen und schließt 
-   das Spiel automatisch. Dies verhindert, dass der Charakter weiter 
-   aufsteigt, ohne Konstitutionspunkte zu vergeben, was die maximale 
-   Lebensenergie reduzieren würde. Ideal für unbeaufsichtigtes Farming.
-
-3. KONTINUIERLICHER AUTOKLICK (standardmäßig F5)
+2. KONTINUIERLICHER AUTOKLICK (standardmäßig F5)
    Führt kontinuierlich Klicks aus, solange die Funktion aktiv ist. 
    Konfigurieren Sie das Intervall im Feld "Autoklick-Intervall (s)" 
    im oberen Panel. Drücken Sie die Taste erneut, um es zu stoppen.
@@ -92,11 +84,7 @@ FUNKTIONALITÄTEN
    während der Autoklick läuft. Nützlich, wenn andere Systemaktionen 
    den Zeiger verschieben könnten.
 
-4. AFK-AUSWEICHSCHLEIFE (standardmäßig F6)
-   Bewegt den Charakter zufällig und periodisch, um zu verhindern, dass 
-   das Spiel Sie aufgrund von Inaktivität trennt. Aktivieren und vergessen.
-
-5. SEQUENZAUFNAHME (standardmäßig F7)
+3. SEQUENZAUFNAHME (standardmäßig F7)
    · Drücken Sie F7, um die Aufnahme zu starten.
    · Führen Sie die Aktionen aus, die Sie automatisieren möchten 
      (Klicks, Tasten, Wartezeiten, Mausbewegungen).
@@ -109,7 +97,7 @@ FUNKTIONALITÄTEN
    · Sie können mit dem Button "Statische Pause hinzufügen" neben dem 
      Ausführungs-Button statische Pausen zwischen den Schritten einfügen.
 
-6. BILDERFASSUNG (standardmäßig F8)
+4. BILDERFASSUNG (standardmäßig F8)
    Wählen Sie einen Bereich des Bildschirms aus, um ihn als Vorlage zu 
    speichern. Diese Bilder werden als Verifizierungsbedingung in den 
    Sequenzschritten verwendet: Der Bot prüft, ob das Bild auf dem 
@@ -117,43 +105,68 @@ FUNKTIONALITÄTEN
    es nicht erkennt, kann er je nach Konfiguration wiederholen oder den 
    Schritt überspringen.
    · Drücken Sie Escape, um die Erfassung ohne Auswahl abzubrechen.
-   · Sie können externe PNG-Bilder auch direkt über das Panel für 
-     gespeicherte Bilder importieren, ohne den Bildschirm zu erfassen.
+   · Erstellen Sie Vorlagen mit F8 direkt vom Bildschirm.
 
-7. FLAGGEN (standardmäßig F9)
+5. FLAGGEN (standardmäßig F9)
    Öffnet den integrierten Flaggen-Generator. Er enthält jetzt die
    originalen Spiel-Icons und Emoticons, RGB-Farben, Verläufe und
    Effekte, visuelle Bearbeitung und schnelles Laden per Doppelklick.
 
-8. LA PRISIÓN GUIDE (standardmäßig F10)
+6. LA PRISIÓN GUIDE (standardmäßig F10)
    Öffnet den kompletten Spiel-Guide direkt in AriaBot, ohne das Fenster 
    wechseln zu müssen. Beinhaltet Kategorien für Munition, Kochen, 
    Chemie, Schmuck, Fertigkeiten, Kleidung, Mechanik, Nähen, 
    Carlito-Coraza und Level-Aufstieg.
    Credits: www.gentelaprision.es
 
-9. LA PRISIÓN KARTE (standardmäßig F11)
-   Öffnet die interaktive Karte des Spiels in AriaBot mit:
-   · Zoom mit Mausrad oder +/− Buttons
-   · Ziehen zur Navigation auf der Karte
-   · Icon-Legende mit Toggles zum Ein-/Ausblenden von Ebenen
-   · ZENTRIEREN-Button zur Rückkehr zur Anfangsansicht (120% zentriert)
-   · Rechtsklick auf die Karte → zeigt die Koordinaten des Punktes 
-     (nützlich zur Kalibrierung)
+7. LA PRISIÓN KARTE (standardmäßig F11)
+   F11 öffnet direkt die Hauptkarte. Die Alte Karte bleibt im zweiten
+   Reiter mit klassischer Legende, Raumsuche und Koordinaten erhalten.
+   · Suche nach Räumen, Gegnern, NSC oder Objekten in Echtzeit ohne
+     Akzentzeichen; Gegnerstufen lassen sich eingrenzen.
+   · Wähle ein Ergebnis oder einen Raum auf der Karte für Details.
+   · Rad oder +/−: Zoom; Ziehen: bewegen; Einpassen: Gesamtkarte.
+   · Start setzen, anderen Raum wählen und Route planen. Unbestätigte
+     Verbindungen sind standardmäßig ausgeschlossen. Route löschen setzt zurück.
+   · Community-Daten: keine Garantie für Zugang oder Beute.
+     Siehe Daten und Quellen.
+   Quellen der alten Karte: www.gentelaprision.es
 
-   RAUMSUCHE:
-   · Geben Sie den Namen eines Raums in die Suchleiste ein.
-   · Die Suche erfolgt in Echtzeit, ohne Umlaute (sotano = sótano).
-   · Die Karte zoomt automatisch auf den gefundenen Raum und zentriert ihn.
-   · Wenn es mehrere Ergebnisse gibt, navigieren Sie mit den Buttons ‹ ›.
-   · Der Zähler zeigt die Anzahl der Ergebnisse an (z. B. 1 / 3).
-   · Löschen Sie den Text, um zur normalen Ansicht zurückzukehren.
+8. ALLES ANHALTEN (standardmäßig F12)
+   Stoppt sofort alle aktiven Automatisierungen, einschließlich Autozug. Notfall-Button.
 
-   Credits: www.gentelaprision.es
 
-10. ALLES ANHALTEN (standardmäßig F12)
-   Stoppt sofort alle aktiven Funktionen: Autoklick, AFK, Wache, laufende 
-   Sequenzen. Notfall-Button.
+AUTOZUG, VERRAT UND MEHRFENSTER
+───────────────────────────────
+Autozug (standardmäßig Ctrl+R)
+· Aktivieren Sie Autozug per Kontrollkästchen oder Hotkey. Ohne Verrat
+  und Mehrfenster erkennt er ANGRIFF im aktiven Fenster, wartet 0,30 s
+  und sendet Ctrl+R; bei sichtbarem Symbol alle 6 s erneut. Bei einem
+  Fokuswechsel beginnt die Wartezeit neu. Externe PNGs sind unnötig.
+· Verrat: zusammen mit Autozug in Prison Legacy aktivieren. ANGRIFF +
+  OFF in derselben Aufnahme sendet Ctrl+T (Zug passen). ANGRIFF + ON
+  oder ANGRIFF ohne OFF sendet Ctrl+R. OFF oder ON allein löst nichts
+  aus. Ohne Mehrfenster gelten die normalen Zeitabstände.
+· Mehrfenster: zusammen mit Autozug aktivieren; Verrat ist optional.
+  Bringen Sie den Client, der am Zug ist, manuell in den Vordergrund.
+  Eine gültige Erkennung löst die Aktion ohne die anfänglichen 0,30 s
+  aus. Nach erfolgreichem Senden wartet AriaBot 2 s und wechselt zum
+  nächsten Client. Kein Wechsel nach 6 s Wartezeit oder Sendefehler.
+· Betäubung: nur bei Mehrfenster, als erste Aktion je Client-Besuch.
+  Das Betäubungssymbol hat Vorrang vor ANGRIFF und Verrat und löst
+  Ctrl+T auch ohne ANGRIFF aus. Keine zweite solche Aktion im selben
+  Besuch; abgewiesene Eingaben verbrauchen die erste Aktion nicht.
+· Die Masken außerhalb des Kampfes haben Vorrang und unterbrechen
+  den Wechsel. Die Kästchen bleiben aktiv; nach Verschwinden der Masken
+  kann eine neue gültige Erkennung den Wechsel wieder aufnehmen.
+· Aktuelle Einschränkung: verdeckte oder Hintergrundfenster werden
+  nicht geprüft. Ist ein anderer Charakter am Zug, wählen Sie ihn
+  manuell aus. Es gibt keinen automatischen Wechsel nach Zeitablauf.
+· Der physische Hotkey Ctrl+R (Standard) deaktiviert alle drei Optionen
+  bei aktivem Autozug; erneutes Einschalten per Hotkey aktiviert nur
+  Autozug. Automatisch gesendete Tasten ändern die Optionen nicht.
+  F12 stoppt die Automatisierungen. Empfang im Spiel nicht garantiert.
+  Die Betäubungserkennung muss noch unter Windows geprüft werden.
 
 
 ALLGEMEINE EINSTELLUNGEN
@@ -185,7 +198,7 @@ Sie können jeden Hotkey durch die gewünschte Kombination ersetzen:
 3. Drücken Sie die gewünschte Taste oder Kombination (Strg+J, Alt+F, F2 usw.).
 4. Wenn ein Konflikt mit einer anderen Aktion besteht, warnt Sie das Programm.
 5. Klicken Sie auf "Speichern und Anwenden" — die Änderungen sind sofort aktiv.
-6. Mit "Standard wiederherstellen" setzen Sie auf F3–F12 zurück.
+6. Mit "Standard wiederherstellen" setzen Sie auf F3, F5, F7–F12, Ctrl+R zurück.
 
 Die konfigurierten Tasten werden in hotkeys.json gespeichert und bei 
 jedem Start des Programms automatisch geladen.
@@ -243,8 +256,8 @@ SEQUENZEN — ERWEITERTE NUTZUNG
   Zyklus ausgeführt werden, indem die Option "One-Loop-Sequenz" aktiviert wird.
 · Sie können mit dem Button neben dem Ausführungs-Button statische 
   Pausen zwischen den Schritten hinzufügen.
-· Sie können externe PNG-Bilder in das Vorlagenpanel importieren, ohne 
-  sie vom Bildschirm erfassen zu müssen.
+· Der direkte PNG-Import über die Oberfläche ist in dieser Kandidaten-
+  version nicht verfügbar; verwenden Sie die Erfassung mit F8.
 
 
 GENERIERTE DATEIEN UND ORDNER

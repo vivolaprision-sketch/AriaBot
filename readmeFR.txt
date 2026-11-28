@@ -1,5 +1,5 @@
 =====================================================================
-  AriaBot v1.7.2 — Guide de l'utilisateur
+  AriaBot v8.1 — Guide de l'utilisateur
   Développé par SMaSeR · 2026
 =====================================================================
 
@@ -8,17 +8,17 @@ QU'EST-CE QU'ARIABOT ?
 ────────────────────────
 AriaBot est un assistant d'automatisation conçu spécifiquement pour
 La Prisión. Il permet d'enregistrer et de rejouer des séquences
-d'actions, d'effectuer des clics automatiques, d'éviter la
-déconnexion par inactivité (AFK), de surveiller les montées de
-niveau et d'accéder aux guides et aux cartes du jeu sans quitter
-l'écran.
+d'actions, d'effectuer des clics automatiques et d'accéder aux guides
+et aux cartes du jeu sans quitter l'écran.
+
+Les outils généraux d’AriaBot ne nécessitent pas que La Prisión soit installé ou lancé. Le Tour auto analyse la zone cliente visible de la fenêtre active ; Trahison et Multifenêtre sont destinés à Prison Legacy. Appuyez sur F12 avant de changer de tâche pour arrêter les automatisations.
 
 
 RECOMMANDATIONS AVANT DE COMMENCER
 ─────────────────────────────────────
-► Lancez le jeu en PLEIN ÉCRAN pour un fonctionnement optimal.
-  AriaBot a besoin de voir l'écran correctement pour détecter les
-  images et exécuter les actions à la bonne position.
+► Pour Multifenêtre, utilisez le mode fenêtré et gardez le client
+  actif visible. Évitez que d'autres applications masquent les icônes.
+  Les séquences par coordonnées exigent une géométrie constante.
 
 ► Si vous laissez le bot fonctionner sans surveillance, IGNOREZ le
   chat du jeu. Les messages d'autres joueurs peuvent déplacer la
@@ -73,15 +73,7 @@ FONCTIONNALITÉS
    de nouveau. La touche peut être modifiée dans Options et le bouton
    principal affiche toujours le raccourci assigné.
 
-2. GARDE ANTI-NIVEAU (F4 par défaut)
-   Surveille le chat du jeu via OCR. Lorsqu'il détecte le message
-   "HAS SUBIDO DE NIVEL" (montée de niveau) en jaune, il arrête
-   toutes les fonctions actives et ferme le jeu automatiquement avec
-   Alt+F4. Cela empêche le personnage de monter de niveau sans
-   appliquer les points de constitution, ce qui réduirait ses points
-   de vie maximum. Idéal pour le farming sans surveillance.
-
-3. AUTOCLICK CONTINU (F5 par défaut)
+2. AUTOCLICK CONTINU (F5 par défaut)
    Effectue des clics en continu tant qu'il est actif. Configurez
    l'intervalle dans le champ "Intervalle Autoclick (s)" du panneau
    supérieur. Appuyez à nouveau sur la touche pour l'arrêter.
@@ -92,11 +84,7 @@ FONCTIONNALITÉS
    pendant que l'autoclick est en marche. Utile lorsque d'autres
    actions système pourraient déplacer le pointeur.
 
-4. BOUCLE ANTI-AFK (F6 par défaut)
-   Déplace le personnage de façon aléatoire et périodique pour éviter
-   que le jeu vous déconnecte pour inactivité. Activez et oubliez.
-
-5. ENREGISTREMENT DE SÉQUENCES (F7 par défaut)
+3. ENREGISTREMENT DE SÉQUENCES (F7 par défaut)
    · Appuyez sur F7 pour démarrer l'enregistrement.
    · Effectuez les actions que vous souhaitez automatiser (clics,
      touches, attentes, mouvements de souris).
@@ -111,51 +99,76 @@ FONCTIONNALITÉS
      le bouton "Ajouter une Pause Statique" situé à côté du bouton
      d'exécution.
 
-6. CAPTURE D'IMAGE (F8 par défaut)
+4. CAPTURE D'IMAGE (F8 par défaut)
    Sélectionnez une région de l'écran pour la sauvegarder comme modèle.
    Ces images sont utilisées comme conditions de vérification dans les
    étapes des séquences : le bot vérifie que l'image est à l'écran
    avant d'exécuter cette étape. Si elle n'est pas détectée, il peut
    réessayer ou sauter l'étape selon la configuration.
    · Appuyez sur Échap pour annuler la capture sans rien sélectionner.
-   · Vous pouvez aussi importer des images PNG externes directement
-     depuis le panneau des images sauvegardées, sans capturer l'écran.
+   · Utilisez F8 pour créer des modèles depuis l'écran.
 
-7. DRAPEAUX (F9 par défaut)
+5. DRAPEAUX (F9 par défaut)
    Ouvre le Générateur de Drapeaux intégré. Il inclut désormais les
    icônes et émoticônes originales du jeu, les couleurs RGB, dégradés
    et effets, l’édition visuelle et le chargement par double-clic.
 
-8. GUIDE DE LA PRISON (F10 par défaut)
+6. GUIDE DE LA PRISON (F10 par défaut)
    Ouvre le guide complet du jeu directement dans AriaBot, sans avoir
    besoin de changer de fenêtre. Inclut les catégories Munitions,
    Cuisine, Chimie, Bijouterie, Compétences, Vêtements, Mécanique,
    Couture, Carlito-Armure et Montée de Niveau.
    Crédits : www.gentelaprision.es
 
-9. CARTE DE LA PRISON (F11 par défaut)
-   Ouvre la carte interactive du jeu dans AriaBot avec :
-   · Zoom avec la molette de la souris ou les boutons +/−
-   · Glisser pour naviguer sur la carte
-   · Légende avec toggles pour afficher/masquer les couches d'icônes
-   · Bouton CENTRER pour revenir à la vue initiale (120% centré)
-   · Clic droit sur la carte → affiche les coordonnées du point
-     (utile pour la calibration)
+7. CARTE DE LA PRISON (F11 par défaut)
+   F11 ouvre directement la Carte principale. L’Ancienne carte conserve
+   le visualiseur classique, sa légende, la recherche et les coordonnées.
+   · Recherche en direct de salles, ennemis, PNJ et objets, sans accents,
+     avec filtre facultatif de niveau des ennemis.
+   · Sélectionner un résultat ou une salle pour afficher ses détails.
+   · Molette ou +/− : zoom ; glisser : déplacer ; Ajuster : carte entière.
+   · Définir départ, choisir une autre salle et Tracer itinéraire.
+     Les liens non confirmés sont exclus par défaut. Effacer trajet réinitialise.
+   · Données communautaires : accès et butin non garantis.
+     Voir Données et crédits.
+   Crédits de l’ancienne carte : www.gentelaprision.es
 
-   RECHERCHE DE SALLE :
-   · Tapez le nom de n'importe quelle salle dans la barre de recherche
-   · La recherche est en temps réel et insensible aux accents
-     (sotano = sótano)
-   · La carte fait un zoom automatique et se centre sur la salle trouvée
-   · S'il y a plusieurs résultats, naviguez avec les boutons ‹ ›
-   · Le compteur affiche le nombre de résultats (ex : 1 / 3)
-   · Effacez le texte pour revenir à la vue normale
+8. TOUT ARRÊTER (F12 par défaut)
+   Arrête immédiatement toutes les automatisations actives, y compris le tour auto. Bouton d’urgence.
 
-   Crédits : www.gentelaprision.es
 
-10. TOUT ARRÊTER (F12 par défaut)
-   Arrête immédiatement toutes les fonctions actives : autoclick, AFK,
-   garde, séquences en cours d'exécution. Bouton d'urgence.
+TOUR AUTO, TRAHISON ET MULTIFENÊTRE
+───────────────────────────────────
+Tour auto (Ctrl+R par défaut)
+· Cochez Tour auto ou utilisez son raccourci pour lancer la surveillance.
+  Sans Trahison ni Multifenêtre, il détecte ATTAQUE dans la fenêtre
+  active, attend 0,30 s et envoie Ctrl+R, puis répète toutes les 6 s si
+  l'icône reste visible. Un changement de focus réinitialise l'attente.
+  Aucun PNG externe n'est nécessaire.
+· Trahison : cochez-la avec Tour auto dans Prison Legacy. ATTAQUE + OFF
+  dans la même capture envoie Ctrl+T (passer le tour). ATTAQUE + ON ou
+  ATTAQUE sans OFF envoie Ctrl+R. OFF ou ON seul ne déclenche rien.
+  Sans Multifenêtre, la cadence normale est conservée.
+· Multifenêtre : cochez-la avec Tour auto ; Trahison est facultative.
+  Placez manuellement au premier plan le client dont c'est le tour.
+  Une détection valide déclenche l'action sans délai initial de 0,30 s.
+  Après un envoi réussi, AriaBot attend 2 s et passe au client suivant.
+  Aucun changement après 6 s d'attente ou après un échec d'envoi.
+· Étourdissement : uniquement en Multifenêtre et comme première action
+  de chaque visite d'un client. Son icône est prioritaire sur ATTAQUE
+  et Trahison et envoie Ctrl+T même sans ATTAQUE. Pas de seconde action
+  de ce type durant la même visite ; un envoi rejeté ne la consomme pas.
+· Les masques hors combat ont priorité et suspendent la rotation.
+  Les cases restent cochées ; une nouvelle détection valide permet
+  de reprendre après disparition des masques.
+· Limite actuelle : les clients masqués ou en arrière-plan ne sont pas
+  analysés. Si un autre personnage a le tour, sélectionnez-le à la main.
+  Aucun changement automatique à l'expiration d'un délai.
+· Le raccourci physique Ctrl+R (par défaut) désactive les trois options
+  si Tour auto est actif ; sa réactivation par raccourci n'arme que
+  Tour auto. Les touches émises par AriaBot ne basculent pas les cases.
+  F12 arrête les automatisations. La réception par le jeu n'est pas
+  garantie. La détection d'étourdissement reste à valider sous Windows.
 
 
 CONFIGURATION GÉNÉRALE
@@ -189,7 +202,7 @@ votre choix :
 3. Appuyez sur la touche ou combinaison souhaitée (Ctrl+J, Alt+F, F2…).
 4. En cas de conflit avec une autre action, le programme vous avertira.
 5. Cliquez sur "Enregistrer et Appliquer" — les changements sont immédiats.
-6. "Restaurer par défaut" remet tout sur F3–F12.
+6. "Restaurer par défaut" remet tout sur F3, F5, F7–F12, Ctrl+R.
 
 Les touches configurées sont sauvegardées dans hotkeys.json et chargées
 automatiquement à chaque démarrage du programme.
@@ -247,8 +260,8 @@ SÉQUENCES — UTILISATION AVANCÉE
   cycle en activant l'option Séquence un cycle.
 · Vous pouvez ajouter des pauses statiques entre les étapes depuis le
   bouton situé à côté du bouton d'exécution.
-· Vous pouvez importer des images PNG externes dans le panneau des
-  modèles sans les capturer depuis l'écran.
+· L'importation directe de PNG dans l'interface n'est pas disponible
+  dans cette version candidate ; utilisez la capture F8.
 
 
 FICHIERS ET DOSSIERS CRÉÉS

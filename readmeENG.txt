@@ -1,5 +1,5 @@
 =====================================================================
-  AriaBot v1.7.2 — User Guide
+  AriaBot v8.1 — User Guide
   Developed by SMaSeR · 2026
 =====================================================================
 
@@ -8,16 +8,17 @@ WHAT IS ARIABOT?
 ─────────────────
 AriaBot is an automation assistant designed specifically for
 La Prisión. It allows you to record and replay action sequences,
-perform autoclicking, avoid disconnection due to inactivity (AFK),
-watch for level-ups, and access in-game guides and maps without
+perform autoclicking, and access in-game guides and maps without
 leaving the screen.
+
+AriaBot's general tools do not require La Prisión to be installed or running. Standard Auto-turn scans the visible client area of the active window; Betrayal and Multi-window are intended for Prison Legacy. Press F12 before switching tasks to stop automation.
 
 
 RECOMMENDATIONS BEFORE YOU START
 ──────────────────────────────────
-► Run the game in FULL SCREEN for optimal performance.
-  AriaBot needs a clear view of the screen to detect images
-  and execute actions at the correct position.
+► For Multi-window, use windowed clients and keep the active client
+  visible. Avoid other applications covering the icons. Coordinate-based
+  sequences require consistent window geometry.
 
 ► If you leave the bot running unattended, IGNORE the in-game chat.
   Messages from other players can move the mouse or keyboard out of
@@ -70,15 +71,7 @@ FEATURES
    again. The key can be changed in Options and the main button always
    shows the currently assigned hotkey.
 
-2. LEVEL GUARD (F4 by default)
-   Monitors the in-game chat using OCR. When it detects the message
-   "HAS SUBIDO DE NIVEL" (level up) in yellow, it stops all active
-   functions and closes the game automatically with Alt+F4. This
-   prevents the character from levelling up without applying
-   constitution points, which would reduce maximum health.
-   Ideal for unattended farming.
-
-3. CONTINUOUS AUTOCLICK (F5 by default)
+2. CONTINUOUS AUTOCLICK (F5 by default)
    Performs continuous clicks while active. Configure the interval
    in the "Autoclick Interval (s)" field in the top panel.
    Press the key again to stop.
@@ -88,11 +81,7 @@ FEATURES
    panel to fix the cursor at the recorded position while autoclick
    is running. Useful when other system actions might move the pointer.
 
-4. AFK EVASION LOOP (F6 by default)
-   Moves the character randomly and periodically to prevent the game
-   from disconnecting you due to inactivity. Enable and forget.
-
-5. SEQUENCE RECORDING (F7 by default)
+3. SEQUENCE RECORDING (F7 by default)
    · Press F7 to start recording.
    · Perform the actions you want to automate (clicks, keys,
      waits, mouse movements).
@@ -105,50 +94,75 @@ FEATURES
    · You can add static pauses between steps using the
      "Add Static Pause" button next to the run button.
 
-6. IMAGE CAPTURE (F8 by default)
+4. IMAGE CAPTURE (F8 by default)
    Select a region of the screen to save as a template.
    These images are used as verification conditions in sequence
    steps: the bot checks that the image is on screen before
    executing that step. If not detected, it can retry or skip
    the step depending on configuration.
    · Press Escape to cancel the capture without selecting anything.
-   · You can also import external PNG images directly from the
-     saved images panel, without capturing the screen.
+   · Use F8 to create templates from the screen.
 
-7. FLAGS (F9 by default)
+5. FLAGS (F9 by default)
    Opens the integrated Flag Generator. It now includes the original
    in-game icons and emoticons, RGB colours, gradients and effects,
    visual editing and quick loading of a flag with a double-click.
 
-8. THE PRISON GUIDE (F10 by default)
+6. THE PRISON GUIDE (F10 by default)
    Opens the complete in-game guide directly inside AriaBot,
    without needing to switch windows. Includes categories for
    Ammo, Cooking, Chemistry, Jewellery, Skills, Clothing,
    Mechanics, Sewing, Carlito-Armor and Levelling Up.
    Credits: www.gentelaprision.es
 
-9. THE PRISON MAP (F11 by default)
-   Opens the interactive in-game map inside AriaBot with:
-   · Zoom with mouse wheel or +/− buttons
-   · Drag to navigate the map
-   · Legend with toggles to show/hide icon layers
-   · CENTER button to return to the initial view (120% centered)
-   · Right-click on the map → shows coordinates of the point
-     (useful for calibration)
+7. THE PRISON MAP (F11 by default)
+   F11 opens Main map directly. Old map retains the classic viewer,
+   legend, room search and coordinates in the second tab.
+   · Search rooms, enemies, NPCs or items; live, accent-insensitive search
+     and optional enemy level limits are available.
+   · Select a result or a room on the map to view its details.
+   · Wheel or +/−: zoom; drag: pan; Fit: show the whole map.
+   · Set a room as Start, select another and Plot route. Unconfirmed
+     links are excluded by default. Clear route removes the route.
+   · Community data: routes do not guarantee access and item associations
+     do not guarantee loot. See Data and credits.
+   Old map credits: www.gentelaprision.es
 
-   ROOM SEARCH:
-   · Type any room name in the search bar
-   · Search is real-time and accent-insensitive (sotano = sótano)
-   · The map auto-zooms and centres on the found room
-   · If there are multiple results, navigate with the ‹ › buttons
-   · The counter shows how many results there are (e.g. 1 / 3)
-   · Clear the text to return to the normal view
+8. STOP ALL (F12 by default)
+   Immediately stops all active automation, including Auto-turn. Emergency button.
 
-   Credits: www.gentelaprision.es
 
-10. STOP ALL (F12 by default)
-   Immediately stops all active functions: autoclick, AFK, level
-   guard, running sequences. Emergency button.
+AUTO-TURN, BETRAYAL AND MULTI-WINDOW
+────────────────────────────────────
+Auto-turn (Ctrl+R by default)
+· Tick Auto-turn or use its hotkey to start monitoring. With Betrayal
+  and Multi-window off, it detects ATTACK in the active window, waits
+  0.30 s and sends Ctrl+R; repeats every 6 s while the icon remains
+  visible. Changing focus resets the wait. No external PNG is needed.
+· Betrayal: enable alongside Auto-turn in Prison Legacy. ATTACK + OFF
+  in the same capture sends Ctrl+T (pass turn). ATTACK + ON, or ATTACK
+  without OFF, sends Ctrl+R. OFF or ON alone cannot trigger an action.
+  With Multi-window off, the normal timing is retained.
+· Multi-window: enable alongside Auto-turn; Betrayal is optional.
+  Manually bring the client whose turn it is to the foreground.
+  A valid detection triggers the action without the initial 0.30 s
+  delay. After successful input emission, wait 2 s and switch to the
+  next available client. No switch after 6 s of waiting or failed input.
+· Stun: in Multi-window only, as the first action of each client visit,
+  the stun icon takes priority over ATTACK and Betrayal and sends
+  Ctrl+T even without ATTACK. It cannot trigger a second action in the
+  same visit; rejected input does not consume the first action.
+· The out-of-combat masks suspend rotation and override all actions.
+  Checkboxes remain enabled; a new valid detection resumes rotation
+  once the masks are no longer visible.
+· Current limitation: covered or background clients are not scanned.
+  If the active character has no turn, manually select the one that
+  does. There is no automatic timeout switch.
+· The physical Ctrl+R hotkey (default) disables all three options if
+  Auto-turn is active; starting it again by hotkey arms Auto-turn only.
+  AriaBot-generated input does not toggle these options. F12 stops
+  automation. Input receipt by the game is not guaranteed.
+  Stun detection still requires Windows validation.
 
 
 GENERAL CONFIGURATION
@@ -179,7 +193,7 @@ You can change any hotkey to the combination you prefer:
 3. Press the desired key or combination (Ctrl+J, Alt+F, F2, etc.).
 4. If there is a conflict with another action the program will warn you.
 5. Click "Save and Apply" — changes take effect immediately.
-6. "Restore Defaults" resets everything back to F3–F12.
+6. "Restore Defaults" resets everything back to F3, F5, F7–F12, Ctrl+R.
 
 Configured keys are saved in hotkeys.json and loaded automatically
 every time you start the program.
@@ -235,8 +249,8 @@ SEQUENCES — ADVANCED USE
   enabling the Sequence one loop option.
 · You can add static pauses between steps using the button next to
   the run button.
-· You can import external PNG images into the template panel without
-  capturing them from the screen.
+· Direct PNG import from the interface is unavailable in this
+  candidate; use F8 capture.
 
 
 FILES AND FOLDERS CREATED
