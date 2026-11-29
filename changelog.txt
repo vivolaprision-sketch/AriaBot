@@ -3,6 +3,11 @@
 =====================================================================
 
 ──────────────────────────────────────────
+  Versión 8.3
+──────────────────────────────────────────
+  · Restaurada la grabación de clics y teclas, con y sin velocidad exacta.
+
+──────────────────────────────────────────
   Versión 8.2
 ──────────────────────────────────────────
   · Corregidos los conflictos entre las teclas generadas por AriaBot y los atajos personalizados.
